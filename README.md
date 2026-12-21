@@ -28,8 +28,8 @@ The stub simulates availability from connectivity. Retries require the app to ru
 
 ## What I'd do next
 
-TODO: <my own words>
+I’d add a test that simulates a failed first sync attempt while the app stays online. I’d use it to verify that the app retries after 10 seconds without needing to reconnect.
 
 ## How it was built
 
-TODO: <my own words>
+I used Codex to help me design and test both screens in Flutter. To keep offline syncing simple, I used each saved visit as its own queue entry. If the app closes before a visit syncs, the visit stays on the phone and the app can retry when it reopens.
