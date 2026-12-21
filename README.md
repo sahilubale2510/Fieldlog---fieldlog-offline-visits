@@ -28,7 +28,9 @@ The stub simulates availability from connectivity. Retries require the app to ru
 
 ## What I'd do next
 
-I’d add a test that simulates a failed first sync attempt while the app stays online. I’d use it to verify that the app retries after 10 seconds without needing to reconnect.
+- Give each visit a UUID so a server can recognize retries and avoid saving duplicates.
+- Double the wait after each failure up to a limit, and use Android WorkManager to schedule background sync even when the app is closed.
+- Test that if the first sync fails while online, the app retries after 10 seconds and marks the visit as synced without a reconnect.
 
 ## How it was built
 
